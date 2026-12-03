@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Home | RuralShield{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">GOOD DAY</p><h1>Welcome back, {{ user.name }} 👋</h1><p class="muted">Your account and security are being monitored.</p></div><a class="btn primary" href="{{ url_for('send_money') }}">＋ Send Money</a></div>
+<div class="grid cards-4">
+  <div class="card balance"><span>Available Balance</span><strong>₹{{ "{:,.2f}".format(user.balance) }}</strong><small>Demo account • {{ user.account }}</small></div>
+  <div class="card"><span>Security Status</span><strong class="good">Protected</strong><small>Risk monitoring active</small></div>
+  <div class="card"><span>Transactions</span><strong>{{ transactions|length }}</strong><small>Recent activity</small></div>
+  <div class="card"><span>Alerts</span><strong>{{ alerts|length }}</strong><small>Security events</small></div>
+</div>
+<div class="grid two">
+  <div class="card"><div class="section-title"><h2>Recent Transactions</h2><a href="{{ url_for('transaction_history') }}">View all →</a></div>
+    {% for t in transactions %}
+    <div class="list-row"><div class="icon-circle">{{ "↓" if t.type == "Credit" else "↑" }}</div><div class="grow"><b>{{ t.description }}</b><small>{{ t.date }}</small></div><strong class="{{ 'credit' if t.type == 'Credit' else 'debit' }}">{{ "+" if t.type == "Credit" else "-" }}₹{{ "{:,.2f}".format(t.amount) }}</strong></div>
+    {% endfor %}
+  </div>
+  <div class="card"><div class="section-title"><h2>Security Center</h2><a href="{{ url_for('security') }}">Open →</a></div>
+    <div class="security-score"><div class="score">92</div><div><b>Excellent protection</b><small>Last checked: just now</small></div></div>
+    <div class="check"><span>✓</span> Login monitoring <b>Active</b></div>
+    <div class="check"><span>✓</span> Transaction risk engine <b>Active</b></div>
+    <div class="check"><span>✓</span> MFA protection <b>Ready</b></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Login | RuralShield{% endblock %}
+{% block auth_content %}
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-logo">🛡️</div>
+    <h1>Welcome to RuralShield</h1>
+    <p class="muted">Secure digital banking for rural communities</p>
+    <form method="post">
+      <label>Email</label><input type="email" name="email" value="demo@ruralshield.app" required>
+      <label>Password</label><input type="password" name="password" value="1234" required>
+      <button class="btn primary full" type="submit">Login Securely →</button>
+    </form>
+    <div class="demo-box"><b>Demo account</b><br>demo@ruralshield.app<br>Password: <b>1234</b></div>
+    <p class="tiny">Demo application only. No real banking credentials or payments are processed.</p>
+  </div>
+</div>
+{% endblock %}

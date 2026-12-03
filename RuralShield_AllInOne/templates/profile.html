@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Profile | RuralShield{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">ACCOUNT</p><h1>Profile</h1><p class="muted">Your demo account information.</p></div><a class="btn outline" href="{{ url_for('logout') }}">Logout</a></div>
+<div class="card profile-card"><div class="profile-avatar">DU</div><div class="profile-info"><h2>{{ user.name }}</h2><p>{{ user.email }}</p><div class="profile-grid"><div><span>Account ID</span><b>{{ user.account }}</b></div><div><span>Phone</span><b>{{ user.phone }}</b></div><div><span>Account Type</span><b>RuralShield Demo</b></div><div><span>Security</span><b class="good">Protected</b></div></div></div></div>
+<div class="demo-hint">This is a local demo account. No real bank account, money transfer, or payment network is connected.</div>
+{% endblock %}

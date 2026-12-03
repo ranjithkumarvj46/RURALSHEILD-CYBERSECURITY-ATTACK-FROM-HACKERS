@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Transactions | RuralShield{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">ACTIVITY</p><h1>Transactions</h1><p class="muted">Demo transaction history for your RuralShield account.</p></div></div>
+<div class="card table-card"><div class="table-head"><b>Transaction</b><b>Date</b><b>Amount</b><b>Status</b></div>
+{% for t in transactions %}<div class="table-row"><div><b>{{ t.description }}</b><small>{{ t.type }}</small></div><div>{{ t.date }}</div><div class="{{ 'credit' if t.type == 'Credit' else 'debit' }}">{{ "+" if t.type == "Credit" else "-" }}₹{{ "{:,.2f}".format(t.amount) }}</div><div><span class="pill success">{{ t.status }}</span></div></div>{% endfor %}
+</div>
+{% endblock %}

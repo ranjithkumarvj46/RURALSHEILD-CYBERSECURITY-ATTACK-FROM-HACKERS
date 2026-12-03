@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Security Check | RuralShield{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">PROTECTION</p><h1>Security Check</h1><p class="muted">Live demo view of your account security controls.</p></div></div>
+<div class="security-hero card"><div class="big-score">92<span>/100</span></div><div><h2>Excellent protection</h2><p>Your account has multiple active safeguards.</p></div></div>
+<div class="grid cards-3">
+  <div class="card"><div class="feature-icon">🔐</div><h3>Login Monitoring</h3><p>Tracks repeated failed login attempts and unusual sign-in patterns.</p><b class="good">ACTIVE</b></div>
+  <div class="card"><div class="feature-icon">🧠</div><h3>Risk Engine</h3><p>Checks transaction amount, location and account activity before approval.</p><b class="good">ACTIVE</b></div>
+  <div class="card"><div class="feature-icon">📲</div><h3>MFA Protection</h3><p>Extra verification can be requested when transaction risk increases.</p><b class="warning-text">READY</b></div>
+</div>
+{% endblock %}

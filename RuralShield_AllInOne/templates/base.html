@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RuralShield{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if logged_in %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">🛡️</span><div><b>RuralShield</b><small>Digital Banking Security</small></div></div>
+    <nav>
+      <a class="{% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">🏠 <span>Home</span></a>
+      <a class="{% if request.endpoint == 'send_money' %}active{% endif %}" href="{{ url_for('send_money') }}">💸 <span>Send Money</span></a>
+      <a class="{% if request.endpoint == 'security' %}active{% endif %}" href="{{ url_for('security') }}">🛡️ <span>Security Check</span></a>
+      <a class="{% if request.endpoint == 'transaction_history' %}active{% endif %}" href="{{ url_for('transaction_history') }}">📋 <span>Transactions</span></a>
+      <a class="{% if request.endpoint == 'alert_history' %}active{% endif %}" href="{{ url_for('alert_history') }}">🚨 <span>Alerts</span><em>{{ alerts|length if alerts is defined else '' }}</em></a>
+      <a class="{% if request.endpoint == 'profile' %}active{% endif %}" href="{{ url_for('profile') }}">👤 <span>Profile</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="mini-user"><div class="avatar">DU</div><div><b>{{ user.name }}</b><small>{{ user.email }}</small></div></div>
+      <a class="logout" href="{{ url_for('logout') }}">↪ Logout</a>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><span class="mobile-brand">🛡️ RuralShield</span></div>
+      <div class="top-actions"><span class="secure-dot">● Secure</span><span class="top-avatar">DU</span></div>
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    <section class="content">{% block content %}{% endblock %}</section>
+  </main>
+</div>
+{% else %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  {% block auth_content %}{% endblock %}
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Send Money | RuralShield{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">PAYMENTS</p><h1>Send Money</h1><p class="muted">Every transfer is checked by the RuralShield risk engine.</p></div></div>
+<div class="grid two">
+  <div class="card form-card">
+    <h2>Transfer details</h2>
+    <form method="post">
+      <label>Recipient name / account</label><input name="recipient" placeholder="e.g. Meena / 9876543210" required>
+      <label>Amount (₹)</label><input name="amount" type="number" min="1" step="0.01" placeholder="5000" required>
+      <label>Failed login attempts</label><input name="failed_logins" type="number" min="0" max="10" value="0">
+      <label class="switch-label"><input name="unusual_location" type="checkbox"> Unusual location detected</label>
+      <button class="btn primary full" type="submit">Check & Send Securely</button>
+    </form>
+  </div>
+  <div class="card info-panel">
+    <h2>How the security check works</h2>
+    <div class="rule"><b>Low risk</b><span>Transfer is approved.</span></div>
+    <div class="rule"><b>Medium risk</b><span>Extra MFA verification is requested.</span></div>
+    <div class="rule"><b>High risk</b><span>Transfer is blocked and an alert is created.</span></div>
+    <div class="demo-hint"><b>Try these demo values</b><br>₹5,000 → Approved<br>₹15,000 → MFA<br>₹30,000 + unusual location → Blocked</div>
+  </div>
+</div>
+{% if result %}<div class="result {{ result.status }}"><b>{{ result.title }}</b><span>{{ result.message }}</span></div>{% endif %}
+{% endblock %}
